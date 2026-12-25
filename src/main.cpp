@@ -54,7 +54,8 @@ MMSC2Plus MMSC2;
 /* Setting Up The Communication Class */
 CommManager CM;
 
-void On_ReceiveESPNOW(const uint8_t *MacAddress, const uint8_t *Message, int Size) {
+void On_ReceiveESPNOW(const esp_now_recv_info_t *info, const uint8_t *Message, int Size) {
+  const uint8_t *MacAddress = info->src_addr;
   CM.ReceiveCommandESPNOW(MacAddress, Message, Size);
   CM.CMReceived = true;
 }
