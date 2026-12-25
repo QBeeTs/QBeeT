@@ -141,8 +141,9 @@ void setup() {
 
   if ((UserInterface->CommIndex) == 1) {
     WiFi.mode(WIFI_STA);
+    WiFi.STA.begin();
     if (esp_now_init() != ESP_OK) {return;}
-    ((UI*)UserInterface)->MACAddress = WiFi.macAddress();
+    ((UI*)UserInterface)->MACAddress = WiFi.STA.macAddress();
     UserInterface->QHiveMenu("None", "None", "None");
     esp_now_register_recv_cb(On_ReceiveESPNOW);
     CM.ESPEnable = true;
